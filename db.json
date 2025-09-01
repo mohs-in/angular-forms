@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "id": "8312",
+      "name": "Alice",
+      "email": "alice@example.com",
+      "password": "Alice@123",
+      "phone": "9999999999",
+      "age": "10",
+      "gender": "Female",
+      "address": "Texas"
+    },
+    {
+      "id": "1b4f",
+      "name": "Bob",
+      "email": "bob@gmail.com",
+      "password": "Bob@456",
+      "phone": "1234567890",
+      "age": 12,
+      "gender": "Male",
+      "address": "California"
+    },
+    {
+      "id": "c7ce",
+      "name": "Charles",
+      "email": "charles@outlook.com",
+      "password": "charles12345",
+      "phone": "9191919191",
+      "age": 20,
+      "gender": "Male",
+      "address": "Scotland"
+    },
+    {
+      "id": "8851",
+      "name": "Joe ",
+      "email": "joe@exampl.evom",
+      "password": "qwerty@123",
+      "phone": "999988888",
+      "age": 21,
+      "gender": "Female",
+      "address": "Japan"
+    }
+  ]
+}

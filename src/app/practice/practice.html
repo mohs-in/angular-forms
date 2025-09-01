@@ -1,0 +1,94 @@
+<p>practice works!</p>
+<div class="form-practice-container">
+  <h2>employee information</h2>
+  <form
+    [formGroup]="employeeForm"
+    (ngSubmit)="onSubmit()"
+    class="employee-form"
+  >
+    <div *ngFor="let field of formFields" class="form-field">
+      <label [for]="field.datakey"
+        >{{ field.label }}
+        <span *ngIf="field.required" class="required-indicator"></span>
+      </label>
+      <input
+        *ngIf="
+          field.type === 'textbox' ||
+          field.type === 'number' ||
+          field.type === 'password'
+        "
+        [type]="field.type"
+        [id]="field.datakey"
+        [placeholder]="field.placeholder"
+        class="form-input"
+        [class.is-invalid]="
+          getControl(field.datakey)?.invalid &&
+          getControl(field.datakey)?.touched
+        "
+      />
+
+      <select
+        *ngIf="field.type === 'dropdown'"
+        [id]="field.datakey"
+        [formControlName]="field.datakey"
+        class="form-select"
+        [class.is-invalid]="
+          getControl(field.datakey)?.invalid &&
+          getControl(field.datakey)?.touched
+        "
+      >
+        <option value="" disabled selected>select {{ field.label }}</option>
+        <option *ngFor="let option of field.options" [value]="option.value">
+          {{ option.key }}
+        </option>
+      </select>
+
+      <textarea
+        *ngIf="field.type === 'textarea'"
+        [id]="field.datakey"
+        [placeholder]="field.datakey"
+        [formControlName]="field.datakey"
+        class="form-textarea"
+        [class.is-invalid]="
+          getControl(field.datakey)?.invalid &&
+          getControl(field.datakey)?.touched
+        "
+      ></textarea>
+
+      <div
+        *ngIf="
+          getControl(field.datakey)?.invalid &&
+          getControl(field.datakey)?.touched
+        "
+        class="error-container"
+      >
+        <div *ngIf="hasError(field.datakey, 'required')" class="error-message">
+          {{ field.label }} is required
+        </div>
+        <div *ngIf="hasError(field.datakey, 'minlength')" class="error-message">
+          {{ field.label }} must be at least
+          {{ field.validation?.minlength }} characters
+        </div>
+        <div *ngIf="hasError(field.datakey, 'maxlength')" class="error-message">
+          {{ field.label }} cannot exceed
+          {{ field.validation?.maxlength }} characters
+        </div>
+        <div *ngIf="hasError(field.datakey, 'pattern')" class="error-message">
+          {{ field.validation?.patternMessage }}
+        </div>
+        <div *ngIf="hasError(field.datakey, 'min')" class="error-message">
+          {{ field.label }} must be at least {{ field.validation?.min }}
+        </div>
+        <div *ngIf="hasError(field.datakey, 'max')" class="error-message">
+          {{ field.label }} cannot exceed {{ field.validation?.max }}
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="submit-button">Submit</button>
+      <button type="button" class="reset-button" (click)="employeeForm.reset()">
+        Reset
+      </button>
+    </div>
+  </form>
+</div>

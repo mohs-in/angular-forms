@@ -1,0 +1,331 @@
+<!-- <div class="form-container">
+  <h1>User Registration</h1>
+
+  <form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
+    <div class="form-group">
+      <label for="name">Name* (3 to 10 characters)</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        ngModel
+        required
+        minlength="3"
+        maxlength="20"
+        pattern="^[a-zA-Z\s\-']+$"
+        #nameInput="ngModel"
+      />
+
+      <div
+        class="error-message"
+        *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)"
+      >
+        <span *ngIf="nameInput.errors?.['required']">Name is required</span>
+        <span *ngIf="nameInput.errors?.['minlength']"
+          >Name must be at least 3 characters</span
+        >
+        <span *ngIf="nameInput.errors?.['maxlength']"
+          >Name cannot exceed 20 characters</span
+        >
+        <span *ngIf="nameInput.errors?.['pattern']"
+          >Name can only contain letters</span
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email*</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        ngModel
+        required
+        email
+        #emailInput="ngModel"
+        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+      />
+      <div
+        class="error-message"
+        *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)"
+      >
+        Please enter a valid email address
+      </div>
+      <div
+        class="error-message"
+        *ngIf="emailInput.errors?.['pattern'] || emailInput.errors?.['email']"
+      >
+        Please enter a valid email address (e.g., example@domain.com)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password (8-15 characters)*</label>
+      <div class="input-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          id="password"
+          name="password"
+          ngModel
+          #passwordInput="ngModel"
+          required
+          minlength="8"
+          maxlength="15"
+          pattern="^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9])[A-Za-z\d\W_]{5,15}$"
+        />
+        <span class="toggle-password" (click)="togglePasswordVisibility()">
+          <i
+            class="fas"
+            [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+          ></i>
+        </span>
+      </div>
+
+      <div
+        class="error-message"
+        *ngIf="
+          passwordInput.invalid &&
+          (passwordInput.dirty || passwordInput.touched)
+        "
+      >
+        <span *ngIf="passwordInput.errors?.['required']"
+          >Password is required</span
+        >
+        <span *ngIf="passwordInput.errors?.['minlength']"
+          >Password must be at least 8 characters</span
+        >
+        <span *ngIf="passwordInput.errors?.['maxlength']"
+          >Password cannot exceed 15 characters</span
+        >
+        <span *ngIf="passwordInput.errors?.['pattern']"
+          >Password must include at least one letter, one number, and one
+          special character</span
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number*</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        ngModel
+        required
+        maxlength="10"
+        pattern="[0-9]{10}"
+        #phoneInput="ngModel"
+      />
+      <div
+        class="error-message"
+        *ngIf="phoneInput.invalid && (phoneInput.dirty || phoneInput.touched)"
+      >
+        Please enter a valid 10-digit phone number
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="age">Age*</label>
+      <input
+        type="number"
+        id="age"
+        name="age"
+        ngModel
+        required
+        min="1"
+        max="100"
+        #ageInput="ngModel"
+      />
+      <div
+        class="error-message"
+        *ngIf="ageInput.invalid && (ageInput.dirty || ageInput.touched)"
+      >
+        <span *ngIf="ageInput.errors?.['required']">Age is required</span>
+        <span *ngIf="ageInput.errors?.['min']">Age cannot be less than 0</span>
+        <span *ngIf="ageInput.errors?.['max']"
+          >Age cannot be greater than 100</span
+        >
+        <span
+          *ngIf="!ageInput.errors?.['required'] && !ageInput.errors?.['min'] && !ageInput.errors?.['max'] && !ageInput.valid"
+        >
+          Please enter a valid age (0-100)
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Gender*</label>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input
+            type="radio"
+            id="male"
+            name="gender"
+            value="male"
+            ngModel
+            required
+          />
+          <label for="male">Male</label>
+        </div>
+
+        <div class="radio-option">
+          <input
+            type="radio"
+            id="female"
+            name="gender"
+            value="female"
+            ngModel
+          />
+          <label for="female">Female</label>
+        </div>
+
+        <div class="radio-option">
+          <input type="radio" id="other" name="gender" value="other" ngModel />
+          <label for="other">Other</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="address">Address (10-50 characters)*</label>
+      <textarea
+        id="address"
+        name="address"
+        rows="3"
+        ngModel
+        #addressInput="ngModel"
+        required
+        minlength="10"
+        maxlength="50"
+        (input)="updateCharCount($event)"
+      ></textarea>
+
+      <div
+        class="char-count"
+        [ngClass]="{
+          warning: addressCharCount > 40 && addressCharCount <= 50,
+          danger: addressCharCount < 10 || addressCharCount === 50,
+          success: addressCharCount >= 10 && addressCharCount < 40
+        }"
+      >
+        {{ addressCharCount }}/50
+      </div>
+
+      <div
+        class="error-message"
+        *ngIf="
+          addressInput.invalid && (addressInput.dirty || addressInput.touched)
+        "
+      >
+        <span *ngIf="addressInput.errors?.['required']"
+          >Address is required</span
+        >
+        <span *ngIf="addressInput.errors?.['minlength']"
+          >Address must be at least 10 characters</span
+        >
+        <span *ngIf="addressInput.errors?.['maxlength']"
+          >Address cannot exceed 50 characters</span
+        >
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="userForm.invalid">Submit</button>
+      <button type="reset" class="btn-reset" (click)="resetForm(userForm)">
+        Reset
+      </button>
+    </div>
+  </form>
+
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+</div> -->
+
+<div class="employee-form-container">
+  <h2>Employee Information</h2>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+    <div *ngFor="let field of formFields" class="form-field">
+      <label [for]="field.datakey">{{ field.label }}</label>
+
+      <!-- Textbox input -->
+      <ng-container *ngIf="field.type === 'textbox'">
+        <input
+          [id]="field.datakey"
+          [formControlName]="field.datakey"
+          type="text"
+          class="form-control"
+          [class.is-invalid]="
+            getControl(field.datakey)?.invalid &&
+            getControl(field.datakey)?.touched
+          "
+        />
+      </ng-container>
+
+      <!-- Textarea input -->
+      <ng-container *ngIf="field.type === 'textarea'">
+        <textarea
+          [id]="field.datakey"
+          [formControlName]="field.datakey"
+          class="form-control"
+          rows="3"
+          [class.is-invalid]="
+            getControl(field.datakey)?.invalid &&
+            getControl(field.datakey)?.touched
+          "
+        ></textarea>
+      </ng-container>
+
+      <!-- Dropdown input -->
+      <ng-container *ngIf="field.type === 'dropdown'">
+        <select
+          [id]="field.datakey"
+          [formControlName]="field.datakey"
+          class="form-control"
+          [class.is-invalid]="
+            getControl(field.datakey)?.invalid &&
+            getControl(field.datakey)?.touched
+          "
+        >
+          <option value="" disabled>Select {{ field.label }}</option>
+          <option *ngFor="let option of field.options" [value]="option.value">
+            {{ option.key }}
+          </option>
+        </select>
+      </ng-container>
+
+      <!-- Error messages -->
+      <div *ngIf="getControl(field.datakey)?.touched" class="error-messages">
+        <small class="text-danger" *ngIf="hasError(field.datakey, 'required')">
+          {{ field.label }} is required
+        </small>
+        <small class="text-danger" *ngIf="hasError(field.datakey, 'minlength')">
+          {{ field.label }} must be at least
+          {{ field.validation?.minlength }} characters
+        </small>
+        <small class="text-danger" *ngIf="hasError(field.datakey, 'maxlength')">
+          {{ field.label }} cannot exceed
+          {{ field.validation?.maxlength }} characters
+        </small>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="employeeForm.invalid"
+      >
+        Submit
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="employeeForm.reset()"
+      >
+        Reset
+      </button>
+    </div>
+  </form>
+</div>

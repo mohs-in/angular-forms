@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Employee Name",
+    "datakey": "name",
+    "type": "textbox",
+    "required": true,
+    "validation": {
+      "minlength": 3,
+      "maxlength": 10
+    }
+  },
+  {
+    "label": "Employee Adress",
+    "datakey": "address",
+    "required": true,
+    "type": "textarea",
+    "validation": {
+      "minlength": 10,
+      "maxlength": 30
+    }
+  },
+  {
+    "label": "Employee Gender",
+    "datakey": "gender",
+    "required": true,
+    "type": "dropdown",
+    "options": [
+      { "key": "Male", "value": "male" },
+      { "key": "Female", "value": "female" }
+    ]
+  }
+]
